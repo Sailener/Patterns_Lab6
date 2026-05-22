@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css" />
+    <title>CyberSec Access Control</title>
+</head>
+<body>
+    <div class="app-shell">
+        <h1>Система Контролю Доступу</h1>
+        <p class="subtitle">Модуль безпеки | Root-доступ активовано</p>
+
+        <div class="module-card">
+            <h3>Реєстрація нового суб'єкта</h3>
+            <div class="control-row">
+                <input type="text" id="addName" placeholder="Позивний (Ім'я)">
+                <input type="email" id="addEmail" placeholder="Захищений Email">
+                <select id="addRole">
+                    <option value="USER">ОПЕРАТОР (USER)</option>
+                    <option value="ADMIN">АДМІНІСТРАТОР (ADMIN)</option>
+                    <option value="SUPER_ADMIN">ГОЛОВНИЙ АДМІН (SUPER_ADMIN)</option>
+                </select>
+            </div>
+            <button onclick="addUser()" class="cmd-btn">Ініціалізувати профіль</button>
+        </div>
+
+        <div class="module-card">
+            <h3>База даних (Пошук / Анулювання)</h3>
+            <div class="control-row">
+                <input type="text" id="searchName" placeholder="Введіть позивний для пошуку...">
+            </div>
+            <div class="control-row buttons-row">
+                <button onclick="searchUser()" class="cmd-btn">Сканувати БД</button>
+                <button onclick="deleteUser()" class="cmd-btn danger">Анулювати доступ</button>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Термінал клієнта</h3>
+            <div id="log" class="monitor-box">Очікування вказівок...</div>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
